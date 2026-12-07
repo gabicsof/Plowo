@@ -72,22 +72,8 @@ pre.code{white-space:pre-wrap;overflow-x:auto}
 
 .lkp{display:block;margin:10px 0;color:#ccc;font-size:14px;text-decoration:underline}
 
-.trilha{position:relative;height:84px;margin:8px 46px 0}
-.trilha .pista,.trilha .feita{position:absolute;left:0;bottom:8px;height:6px;border-radius:3px}
-.trilha .pista{right:0;background:#2e2e2e}
-.trilha .feita{background:#f2f2f2;width:var(--ate);animation:enche 2.6s ease-in-out}
-.trilha .pt{position:absolute;bottom:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#171717;border:3px solid #555;box-sizing:border-box}
-.trilha .pt.on{border-color:#f2f2f2;background:#f2f2f2}
-.trilha .capi{position:absolute;bottom:16px;left:var(--ate);width:92px;margin-left:-46px;animation:andar 2.6s ease-in-out}
-.trilha .capi svg{display:block;width:100%;height:auto}
-.perna{transform-box:fill-box;transform-origin:50% 0;animation:passo .52s ease-in-out 5}
-.perna.p2{animation-delay:-.26s}
-.corpo{animation:balanca .26s ease-in-out 10 alternate}
-@keyframes enche{from{width:var(--de)}to{width:var(--ate)}}
-@keyframes andar{from{left:var(--de)}to{left:var(--ate)}}
 @keyframes passo{0%,100%{transform:rotate(0)}25%{transform:rotate(-24deg)}75%{transform:rotate(24deg)}}
 @keyframes balanca{from{transform:translateY(0)}to{transform:translateY(-3px)}}
-@media (prefers-reduced-motion:reduce){.trilha .capi,.trilha .feita,.perna,.corpo{animation:none}}
 .sub.c{text-align:center}
 
 #nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0f0f0f;border-top:1px solid #2e2e2e;padding-bottom:env(safe-area-inset-bottom)}
@@ -129,8 +115,6 @@ body.cor .aviso{border-color:#ffbe3d}
 body.cor code,body.cor .code{background:#0b0c1c;border-color:#2c2f55;color:#f0f0ff}
 body.cor .stt,body.cor .tit,body.cor .big{color:#fff}
 body.cor .st b,body.cor .dir b,body.cor .nv b{color:#ffd36b}
-body.cor .trilha .pista{background:#2c2f55}body.cor .trilha .feita{background:linear-gradient(90deg,#ffb020,#ff6b81)}
-body.cor .trilha .pt{background:#191a33;border-color:#4a4d85}body.cor .trilha .pt.on{background:#ffbe3d;border-color:#ffbe3d}
 body.cor #nav{background:#13142b;border-top-color:#2a2c4a}
 body.cor #nav button{color:#7f82b5}body.cor #nav button.on{color:#ffbe3d}
 body.cor .opc{border-color:#6d70b0;color:#b0b3dc}
@@ -153,21 +137,21 @@ body.cor .card.c{background:linear-gradient(160deg,#242552,#191a33)}
 /* caminho da zona (tela do módulo) */
 .tr{position:relative;width:100%;max-width:360px;margin:8px auto 4px;border-radius:16px;overflow:hidden;box-shadow:0 3px 0 rgba(0,0,0,.4)}
 .tr .fundo,.tr .cam{position:absolute;inset:0;width:100%;height:100%;display:block}
-.no{position:absolute;width:0;height:0;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer}
-.no .nc{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
-.no.f .nc{background:var(--c);box-shadow:0 5px 0 rgba(0,0,0,.35)}
-.no.a .nc{background:#fff;color:#2a1d66;box-shadow:0 5px 0 rgba(0,0,0,.3),0 0 0 5px var(--c);animation:pulsa 1.8s ease-in-out infinite}
-.no.l .nc{background:rgba(18,18,44,.72);color:#aeb1de;box-shadow:0 5px 0 rgba(0,0,0,.3)}
-.no.l{cursor:default}
-.no.bau .nc{border-radius:18px}.no.bau.a .nc{color:#2a1d66}.no.bau.f .nc{color:#fff}
-.no .nl{position:absolute;left:-64px;top:36px;width:128px;text-align:center;font-size:11px;line-height:1.2;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
-.no .nl{padding:2px 6px;border-radius:9px;background:rgba(10,10,30,.5)}
-.no .nl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:max-content;max-width:132px;left:0;transform:translateX(-50%);white-space:normal}
-.no .nf{position:absolute;left:14px;top:-38px;width:26px;height:26px;border-radius:50%;background:#1b1030;border:2px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.35)}.no .nf svg{width:15px;height:15px}
+.nd{position:absolute;width:0;height:0;padding:0;border:0;background:none;color:#fff;font:inherit;cursor:pointer}
+.nd .nc{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.nd.f .nc{background:var(--c);box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.nd.a .nc{background:#fff;color:#2a1d66;box-shadow:0 5px 0 rgba(0,0,0,.3),0 0 0 5px var(--c);animation:pulsa 1.8s ease-in-out infinite}
+.nd.l .nc{background:rgba(18,18,44,.72);color:#aeb1de;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.nd.l{cursor:default}
+.nd.bau .nc{border-radius:18px}.nd.bau.a .nc{color:#2a1d66}.nd.bau.f .nc{color:#fff}
+.nd .nl{position:absolute;left:-64px;top:36px;width:128px;text-align:center;font-size:11px;line-height:1.2;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.nd .nl{padding:2px 6px;border-radius:9px;background:rgba(10,10,30,.5)}
+.nd .nl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:max-content;max-width:132px;left:0;transform:translateX(-50%);white-space:normal}
+.nd .nf{position:absolute;left:14px;top:-38px;width:26px;height:26px;border-radius:50%;background:#1b1030;border:2px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 0 rgba(0,0,0,.35)}.nd .nf svg{width:15px;height:15px}
 .capiw{position:absolute;width:17.8%;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
 .capiw svg{display:block;width:100%;height:auto}
 @keyframes pulsa{0%,100%{box-shadow:0 5px 0 rgba(0,0,0,.3),0 0 0 5px var(--c)}50%{box-shadow:0 5px 0 rgba(0,0,0,.3),0 0 0 10px color-mix(in srgb,var(--c) 45%,transparent)}}
-@media (prefers-reduced-motion:reduce){.no.a .nc{animation:none}}
+@media (prefers-reduced-motion:reduce){.nd.a .nc{animation:none}}
 
 /* primeiros passos */
 .intro{padding-top:6px}
@@ -178,6 +162,51 @@ body.cor .card.c{background:linear-gradient(160deg,#242552,#191a33)}
 .capip.g{width:130px;margin:0 auto}
 .tit.c{text-align:center;font-size:20px;margin:6px 0}
 .pts.c{justify-content:center;margin:8px 0}
+
+
+/* ===== capivara andando: travessia no fim da lição e caminho na trilha ===== */
+.perna{transform-box:fill-box;transform-origin:50% 0}
+.capiw.mov .perna,.capx .perna{animation:passo .5s ease-in-out infinite}
+.capiw.mov .perna.p2,.capx .perna.p2{animation-delay:-.25s}
+.capiw.mov .corpo,.capx .corpo{animation:balanca .25s ease-in-out infinite alternate}
+.capiw.inv svg,.capx.inv svg{transform:scaleX(-1)}
+@keyframes passo{0%,100%{transform:rotate(0)}25%{transform:rotate(-24deg)}75%{transform:rotate(24deg)}}
+@keyframes balanca{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+body{overflow-x:hidden}
+.cruza{position:relative;width:100vw;margin:4px 0 0 calc(50% - 50vw);height:190px;overflow:hidden;background:linear-gradient(#34367a,#191a33 78%)}
+.cruza .chao{position:absolute;left:0;right:0;bottom:26px;border-top:5px dotted #ffbe3d;opacity:.85}
+.capx{position:absolute;bottom:22px;left:-170px;width:140px;animation:atravessa 3.4s ease-in-out forwards;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4))}
+.capx svg{display:block;width:100%;height:auto}
+@keyframes atravessa{from{left:-170px}to{left:100%}}
+@media (prefers-reduced-motion:reduce){.capx{animation-duration:.6s}.capx .perna,.capx .corpo{animation:none}}
+
+/* ===== exercícios e laboratório coloridos (sem verde; acerto e erro seguem marcados por ícone e contraste) ===== */
+.pool>*,.chips>*{--k:#ffbe3d}
+.pool>:nth-child(4n+2),.chips>:nth-child(4n+2){--k:#5cc8ff}
+.pool>:nth-child(4n+3),.chips>:nth-child(4n+3){--k:#ff7a9c}
+.pool>:nth-child(4n+4),.chips>:nth-child(4n+4){--k:#b69cff}
+body.cor .opt,body.cor .ln,body.cor .chip{background:color-mix(in srgb,var(--k,#ffbe3d) 15%,#191a33);border-color:color-mix(in srgb,var(--k,#ffbe3d) 65%,#191a33);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+body.cor .opt:active,body.cor .ln:active,body.cor .chip:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+body.cor .ln i{color:var(--k,#ffbe3d);font-weight:700}
+body.cor .sel{border-color:var(--k,#ffbe3d);background:color-mix(in srgb,var(--k,#ffbe3d) 40%,#191a33);box-shadow:0 0 0 3px color-mix(in srgb,var(--k,#ffbe3d) 45%,transparent)}
+body.cor .cert{background:#fff4d6;border-color:#fff4d6;color:#1b1030;font-weight:700;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+body.cor .cert i{color:#1b1030}
+body.cor .neg{background:#12132b;border-style:dashed;color:#d7d9f5;box-shadow:none}
+body.cor .chip:disabled{opacity:.35}
+body.cor .seq{border-color:#5c60a8;background:#13142b}
+body.cor .blank{background:#0b0c1c;border:2px dashed #ffbe3d;color:#fff}
+body.cor .blank.on{border-style:solid;background:#2c2f55}
+body.cor .inp,body.cor .ed{background:#0b0c1c;border-color:#5c60a8;color:#fff}
+body.cor .inp:focus,body.cor .ed:focus{border-color:#ffbe3d;box-shadow:0 0 0 3px rgba(255,190,61,.28)}
+body.cor .kb button{background:#262848;border-color:#5c60a8;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+body.cor .q{color:#fff}
+body.cor .x{color:#b0b3dc}
+body.cor .fb.ok{background:#fff4d6;color:#1b1030;border:2px solid #ffbe3d}
+body.cor .fb.no{background:#1b1030;color:#fff;border:2px dashed #b69cff}
+body.cor .resp,body.cor .saida{background:#0b0c1c;border-color:#4a4d85;color:#f0f0ff}
+body.cor .sub2{color:#b0b3dc}
+body.cor .fb.ok .sub2{color:#5b4a8a}
+body.cor .ajuda{border-top-color:#5c60a8}
 </style></head><body><div id="app"></div>
 <script id="dados">
 /* ===== DADOS DO APP (separados do código). Para adicionar lição: acrescente um item em LICOES e a chave em MODULOS. ===== */
@@ -28859,7 +28888,7 @@ function topo(n){
 }
 function render(){
   const f={login:telaLogin,home:telaHome,modulo:telaModulo,licao:telaLicao,ex:telaEx,fim:telaFim,revleve:telaRevLeve,lab:telaLab,codigo:telaCodigo,desafios:telaDesafios,perfil:telaPerfil,intro:telaIntro,conta:telaConta}[tela];
-  $app.innerHTML=f();window.scrollTo(0,0);if(typeof atualizaNav==='function')atualizaNav();
+  $app.innerHTML=f();window.scrollTo(0,0);if(typeof atualizaNav==='function')atualizaNav();if(tela==='fim')iniciaCruza();else if(tela==='modulo')animaCapi();
 }
 function ir(t,c){tela=t;ctx=c||{};render()}
 function inicio(){if(!S.intro&&!S.xp&&!Object.keys(S.licoes||{}).length)ir('intro',{p:0,volta:'home'});else ir('home')}
@@ -28988,6 +29017,7 @@ function telaHome(){
 const ICO_LOCK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="bloqueado"><rect x="5" y="11" width="14" height="9" rx="2" fill="currentColor" stroke="none" opacity=".85"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const ICO_OK='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-label="concluída"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 const ICO_BAU='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="revisão do módulo"><path d="M4 11V8a8 8 0 0 1 16 0v3" fill="currentColor" fill-opacity=".25"/><rect x="3" y="11" width="18" height="9" rx="2" fill="currentColor" fill-opacity=".25"/><path d="M3 14.5h18"/><rect x="10.5" y="13" width="3" height="4" rx="1" fill="currentColor"/></svg>';
+function atualIdx(m){const ls=m.lic;for(let i=0;i<ls.length;i++){if(!S.licoes[ls[i]]&&licaoLiberada(ls[i]))return i}return (ls.every(id=>S.licoes[id])&&!S.revMod[m.n]&&revModLiberada(m.n))?ls.length:-1}
 function telaModulo(){
   const m=MODULOS.find(x=>x.n===ctx.m);
   if(!m.lic){
@@ -28997,7 +29027,7 @@ function telaModulo(){
   const z=ZONAS[m.n],ls=m.lic,N=ls.length+1,Y0=176,PASSO=100,prox=MODULOS.find(x=>x.n===m.n+1)&&ZONAS[m.n+1]?ZONAS[m.n+1].nome:'',H=Y0+(N-1)*PASSO+(prox?210:96);
   const XS=[180,262,180,98];
   const px=i=>XS[i%4],py=i=>Y0+i*PASSO;
-  const atualI=(()=>{for(let i=0;i<ls.length;i++){if(!S.licoes[ls[i]]&&licaoLiberada(ls[i]))return i}return (ls.every(id=>S.licoes[id])&&!S.revMod[m.n]&&revModLiberada(m.n))?ls.length:-1})();
+  const atualI=atualIdx(m);
   let cam='';
   for(let i=0;i<N-1;i++){
     const feita=!!S.licoes[ls[i]];
@@ -29007,12 +29037,19 @@ function telaModulo(){
     const l=LICOES[id],feita=!!S.licoes[id],lib=licaoLiberada(id);
     const est=feita?'f':(lib?'a':'l');
     const fl=bandeira(tipoFlag(id));
-    return `<button class="no ${est}" style="left:${px(i)/3.6}%;top:${py(i)/H*100}%" ${lib?`data-a="licao" data-id="${id}"`:'disabled'}><span class="nc">${feita?ICO_OK:(lib?id:ICO_LOCK)}</span>${fl?`<span class="nf">${fl}</span>`:''}<span class="nl">${id} ${esc(l.titulo)}</span></button>`;
+    return `<button class="nd ${est}" style="left:${px(i)/3.6}%;top:${py(i)/H*100}%" ${lib?`data-a="licao" data-id="${id}"`:'disabled'}><span class="nc">${feita?ICO_OK:(lib?id:ICO_LOCK)}</span>${fl?`<span class="nf">${fl}</span>`:''}<span class="nl">${id} ${esc(l.titulo)}</span></button>`;
   }).join('');
   const i=ls.length,rl=revModLiberada(m.n),rf=!!S.revMod[m.n];
-  const bau=`<button class="no ${rf?'f':(rl?'a':'l')} bau" style="left:${px(i)/3.6}%;top:${py(i)/H*100}%" ${rl?`data-a="revmod" data-m="${m.n}"`:'disabled'}><span class="nc">${rf?ICO_OK:(rl?ICO_BAU:ICO_LOCK)}</span><span class="nl">Revisão do módulo</span></button>`;
+  const bau=`<button class="nd ${rf?'f':(rl?'a':'l')} bau" style="left:${px(i)/3.6}%;top:${py(i)/H*100}%" ${rl?`data-a="revmod" data-m="${m.n}"`:'disabled'}><span class="nc">${rf?ICO_OK:(rl?ICO_BAU:ICO_LOCK)}</span><span class="nl">Revisão do módulo</span></button>`;
   let capi='';
-  if(atualI>=0){const x=px(atualI),y=py(atualI);const cx=x<=180?x+36:x-36-64;capi=`<div class="capiw" style="left:${cx/3.6}%;top:${(y-34)/H*100}%">${CAPI_SVG.replace(/class="(perna [^"]*|corpo)"/g,'')}</div>`}
+  if(atualI>=0){
+    const off=i=>px(i)<=180?36:-100;
+    const de=(ctx.de>=0&&ctx.de<atualI)?ctx.de:-1;
+    const pos=i=>({l:(px(i)+off(i))/3.6,t:(py(i)-34)/H*100});
+    const fim=pos(atualI),ini=de>=0?pos(de):fim;
+    let d='';if(de>=0){d=`M${px(de)} ${py(de)}`;for(let k=de;k<atualI;k++)d+=` C ${px(k)} ${py(k)+50}, ${px(k+1)} ${py(k+1)-50}, ${px(k+1)} ${py(k+1)}`}
+    capi=`<div class="capiw${de>=0?' vai':''}" style="left:${ini.l}%;top:${ini.t}%" ${de>=0?`data-d="${d}" data-h="${H}" data-o0="${off(de)}" data-o1="${off(atualI)}" data-fl="${fim.l}" data-ft="${fim.t}"`:''}>${de>=0?CAPI_SVG:CAPI_SVG.replace(/class="(perna [^"]*|corpo)"/g,'')}</div>`;
+  }
   const p=progModulo(m.n);
   return topo(2)+`<button class="back" data-a="home">‹ Início</button><div class="lbl">Módulo ${m.n} · ${esc(z.nome)}</div><div class="tit">${esc(m.t)}</div>
   <div class="bar big"><i style="width:${p}%"></i></div><div class="sub">${p}% concluído</div>
@@ -29094,14 +29131,14 @@ function telaEx(){
   }else if(e.t==='bug'){
     h+=`<div class="pool">`+e.lines.map((t,i)=>{
       let m='';if(cur.feito){if(i===e.a)m='✓ ';else if(i===cur.sel)m='✗ '}
-      return `<button class="ln ${cur.sel===i?'sel':''} ${cur.feito&&i===cur.sel&&i!==e.a?'neg':''}" data-a="linha" data-i="${i}" ${cur.feito?'disabled':''}><i>${i+1}</i><pre>${m}${esc(t)}</pre></button>`}).join('')+`</div>`;
+      return `<button class="ln ${cur.sel===i?'sel':''} ${cur.feito&&i===cur.sel&&i!==e.a?'neg':''} ${cur.feito&&i===e.a?'cert':''}" data-a="linha" data-i="${i}" ${cur.feito?'disabled':''}><i>${i+1}</i><pre>${m}${esc(t)}</pre></button>`}).join('')+`</div>`;
   }else if(e.t==='write'){
     h+=`<input class="inp" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" value="${esc(cur.txt)}" ${cur.feito?'disabled':''} placeholder="digite o código">`;
   }else{
     if(e.code)h+=`<pre class="code">${esc(e.code)}</pre>`;
     h+=`<div class="pool">`+e.opts.map((o,i)=>{
       let m='';if(cur.feito){if(i===e.a)m='✓ ';else if(i===cur.sel)m='✗ '}
-      return `<button class="opt ${cur.sel===i?'sel':''} ${cur.feito&&i===cur.sel&&i!==e.a?'neg':''}" data-a="opt" data-i="${i}" ${cur.feito?'disabled':''}>${m}${esc(o)}</button>`}).join('')+`</div>`;
+      return `<button class="opt ${cur.sel===i?'sel':''} ${cur.feito&&i===cur.sel&&i!==e.a?'neg':''} ${cur.feito&&i===e.a?'cert':''}" data-a="opt" data-i="${i}" ${cur.feito?'disabled':''}>${m}${esc(o)}</button>`}).join('')+`</div>`;
   }
   if(!cur.feito){
     h+=`<button class="btn" id="verif" data-a="verificar" ${respondido(e)?'':'disabled'}>Verificar</button>`;
@@ -29142,13 +29179,14 @@ function continuar(){
   novoEx();render();
 }
 function concluiRun(){
-  let bonus=0;
+  let bonus=0,mm=null,de=-1;
+  if(run.kind==='licao'||run.kind==='revmod'){mm=Number(run.kind==='licao'?run.id.split('.')[0]:run.id);const M=MODULOS.find(x=>x.n===mm);if(M&&M.lic)de=atualIdx(M)}
   const total=run.fila.filter(x=>!x.gen&&!x._re).length||1,prop=run.primeira/total;
   if(run.kind==='licao'&&!S.licoes[run.id]){S.licoes[run.id]=true;bonus=Math.round(20*prop);hd().lic++}
   if(run.kind==='revmod'&&!S.revMod[run.id]){S.revMod[run.id]=true;bonus=Math.round(30*prop)}
   if(bonus)darXP(bonus);
   salvar();
-  ctx={bonus};ir('fim',{bonus});
+  ctx={bonus,m:mm,de};ir('fim',{bonus,m:mm,de});
 }
 
 /* ---------- Tela 5: resultado ---------- */
@@ -29157,25 +29195,48 @@ function concluiRun(){
 const CAPI_SVG='<svg viewBox="22 56 172 126" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="#f2f2f2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+
  [[50,'p1'],[72,'p2'],[116,'p2'],[138,'p1']].map(([x,c])=>`<g class="perna ${c}"><line x1="${x}" y1="152" x2="${x}" y2="176" stroke-width="13"/><line x1="${x}" y1="152" x2="${x}" y2="176" class="cs" stroke-width="4"/></g>`).join('')+
  '<g class="corpo"><rect x="30" y="94" width="124" height="64" rx="32" class="cb"/><path d="M64 84 Q70 70 84 70 Q98 70 104 84" fill="none"/><rect x="56" y="80" width="48" height="48" rx="11" class="cb"/><rect x="63" y="108" width="34" height="13" rx="5" fill="none" stroke-width="3.5"/><circle cx="136" cy="74" r="8" class="cb"/><rect x="120" y="74" width="58" height="54" rx="24" class="cb"/><rect x="150" y="92" width="38" height="36" rx="15" class="cb"/><circle cx="146" cy="94" r="5.5" fill="#f2f2f2" stroke="none"/><circle cx="178" cy="100" r="2.6" fill="#f2f2f2" stroke="none"/><path d="M160 117 Q170 123 180 117" fill="none" stroke-width="4"/><text x="80" y="100" fill="#f2f2f2" stroke="none" font-size="15" font-weight="700" text-anchor="middle" font-family="monospace">&lt;/&gt;</text></g></g></svg>';
-function capivaraTrilha(m){
-  const l=licoesDe(m).length,tot=l+1,depois=progModulo(m);
-  const novo=!!ctx.bonus;
-  const f=Math.round(depois*tot/100);
-  const antes=novo?Math.round(Math.max(0,f-1)/tot*100):depois;
-  const pts=Array.from({length:tot},(_,i)=>{const p=Math.round((i+1)/tot*100);return `<i class="pt${p<=depois?' on':''}" style="left:${p}%"></i>`}).join('');
-  return `<div class="trilha" style="--de:${antes}%;--ate:${depois}%"><div class="pista"></div><div class="feita"></div>${pts}<div class="capi">${CAPI_SVG}</div></div>
-  <div class="sub c">Módulo ${m}: ${f} de ${tot} etapas${depois>=100?' · módulo concluído':''}</div>`;
-}
 function telaFim(){
   const total=run.fila.filter(x=>!x.gen&&!x._re).length;
   const tit={licao:'Lição concluída',revmod:'Revisão concluída',desafio:'Desafio do dia',revleve:'Revisão feita',rever:'Revisão feita'}[run.kind];
+  const trilha=run.kind==='licao'||run.kind==='revmod';
   return topo(5)+`<div class="card c"><div class="big">${tit}</div>
   <div class="sub">Acertos de primeira: <b>${run.primeira}/${total}</b></div>
   <div class="sub">XP ganho: <b>${run.xp}</b>${ctx.bonus?` (inclui ${ctx.bonus} de bônus)`:''}</div>
   ${run.erros?`<div class="sub">${run.erros} erro(s) voltam na revisão leve.</div>`:''}</div>
-  ${run.kind==='licao'||run.kind==='revmod'?capivaraTrilha(Number(run.kind==='licao'?run.id.split('.')[0]:run.id)):''}
-  ${run.kind==='licao'?flagBarra(run.id):''}
-  <button class="btn" data-a="${run.volta}" ${run.kind==='licao'||run.kind==='revmod'?`data-m="${run.kind==='licao'?run.id.split('.')[0]:run.id}"`:''}>Continuar</button>`;
+  ${trilha?`<div class="cruza"><div class="chao"></div><div class="capx">${CAPI_SVG}</div></div>
+  <button class="btn" data-a="fimVai">Continuar</button>`:`<button class="btn" data-a="${run.volta}">Continuar</button>`}`;
+}
+/* a capivara atravessa a tela inteira e, ao sair, o app vai para a trilha do módulo */
+function vaiTrilha(){if(ctx.m)ir('modulo',{m:ctx.m,de:ctx.de});else ir(run.volta||'home')}
+function iniciaCruza(){
+  const el=document.querySelector('.capx');if(!el)return;const tok=ctx;
+  const vai=()=>{if(ctx===tok&&tela==='fim')vaiTrilha()};
+  el.addEventListener('animationend',e=>{if(e.animationName==='atravessa')setTimeout(vai,300)});
+  setTimeout(vai,5200);
+}
+/* na trilha, a capivara anda do ponto anterior ao novo ponto, seguindo o caminho */
+function animaCapi(){
+  const el=document.querySelector('.capiw.vai');if(!el)return;
+  const final=()=>{el.style.left=el.dataset.fl+'%';el.style.top=el.dataset.ft+'%';el.classList.remove('mov')};
+  const sv=el.parentNode.querySelector('svg.cam');
+  if(!sv||!window.requestAnimationFrame||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){final();return}
+  let p,L;
+  try{p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',el.dataset.d);p.setAttribute('fill','none');p.setAttribute('stroke','none');sv.appendChild(p);L=p.getTotalLength();sv.removeChild(p)}catch(x){final();return}
+  if(!(L>0)){final();return}
+  const H=+el.dataset.h,o0=+el.dataset.o0,o1=+el.dataset.o1,foco=()=>{const r=el.getBoundingClientRect();window.scrollTo(0,Math.max(0,window.scrollY+r.top+r.height/2-innerHeight*.45))};
+  foco();
+  const dur=Math.max(1500,L*9),t0=performance.now()+650;let ult=null;
+  const pt=u=>{sv.appendChild(p);const q=p.getPointAtLength(L*u);sv.removeChild(p);return q};
+  function passo(t){
+    if(!el.isConnected)return;
+    if(t<t0){requestAnimationFrame(passo);return}
+    const u=Math.min(1,(t-t0)/dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,q=pt(e),o=o0+(o1-o0)*e;
+    el.classList.add('mov');
+    if(ult!==null)el.classList.toggle('inv',q.x<ult-.01);ult=q.x;
+    el.style.left=(q.x+o)/3.6+'%';el.style.top=(q.y-34)/H*100+'%';foco();
+    if(u<1)requestAnimationFrame(passo);else final();
+  }
+  requestAnimationFrame(passo);
 }
 
 /* ---------- Tela 7: revisão leve ---------- */
@@ -29226,6 +29287,7 @@ const A={
  esqueci:()=>esqueciSenha(),
  home:()=>ir('home'),
  modulo:d=>ir('modulo',{m:+d.m}),
+ fimVai:()=>vaiTrilha(),
  licao:d=>ir('licao',{id:d.id}),
  praticar:d=>iniciaRun('licao',d.id,LICOES[d.id].ex,'modulo'),
  revmod:d=>iniciaRun('revmod',d.m,REVISAO[+d.m],'modulo'),
@@ -29519,7 +29581,7 @@ const NAVICO={
  perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'};
 const NAV=document.createElement('nav');NAV.id='nav';document.body.appendChild(NAV);
 function atualizaNav(){
-  document.body.classList.toggle('cor',!['ex','codigo'].includes(tela));
+  document.body.classList.add('cor');
   const show=!['login','ex','codigo','fim','intro'].includes(tela);
   NAV.style.display=show?'block':'none';document.body.classList.toggle('comnav',show);
   if(!show)return;
