@@ -69,6 +69,38 @@ code{background:#000;border:1px solid #333;border-radius:4px;padding:0 4px;font:
 pre.code{white-space:pre-wrap;overflow-x:auto}
 
 .gr{display:block;max-width:100%;margin:6px 0;border-radius:8px;background:#fff}
+
+.lkp{display:block;margin:10px 0;color:#ccc;font-size:14px;text-decoration:underline}
+
+.trilha{position:relative;height:84px;margin:8px 46px 0}
+.trilha .pista,.trilha .feita{position:absolute;left:0;bottom:8px;height:6px;border-radius:3px}
+.trilha .pista{right:0;background:#2e2e2e}
+.trilha .feita{background:#f2f2f2;width:var(--ate);animation:enche 2.6s ease-in-out}
+.trilha .pt{position:absolute;bottom:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#171717;border:3px solid #555;box-sizing:border-box}
+.trilha .pt.on{border-color:#f2f2f2;background:#f2f2f2}
+.trilha .capi{position:absolute;bottom:16px;left:var(--ate);width:92px;margin-left:-46px;animation:andar 2.6s ease-in-out}
+.trilha .capi svg{display:block;width:100%;height:auto}
+.perna{transform-box:fill-box;transform-origin:50% 0;animation:passo .52s ease-in-out 5}
+.perna.p2{animation-delay:-.26s}
+.corpo{animation:balanca .26s ease-in-out 10 alternate}
+@keyframes enche{from{width:var(--de)}to{width:var(--ate)}}
+@keyframes andar{from{left:var(--de)}to{left:var(--ate)}}
+@keyframes passo{0%,100%{transform:rotate(0)}25%{transform:rotate(-24deg)}75%{transform:rotate(24deg)}}
+@keyframes balanca{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.trilha .capi,.trilha .feita,.perna,.corpo{animation:none}}
+.sub.c{text-align:center}
+
+#nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0f0f0f;border-top:1px solid #2e2e2e;padding-bottom:env(safe-area-inset-bottom)}
+.navi{display:flex;max-width:480px;margin:0 auto}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:60px;padding:8px 0 6px;background:none;border:0;color:#7a7a7a;font:600 12px -apple-system,system-ui,sans-serif}
+#nav button.on{color:#fff}#nav button.on svg{stroke-width:2.6}
+body.comnav #app{padding-bottom:92px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.st{background:#161616;border:1px solid #2e2e2e;border-radius:10px;padding:8px 4px;text-align:center}
+.st b{display:block;font-size:20px;color:#fff}.st span{font-size:10px;color:#999;line-height:1.2;display:block}
+.gf{display:block;width:100%;height:auto}
+.capip{width:84px;margin:0 auto 4px}.capip svg{display:block;width:100%;height:auto}
+.pm{display:flex;justify-content:space-between;font-size:12px;color:#ccc;margin-top:6px}
 </style></head><body><div id="app"></div>
 <script id="dados">
 /* ===== DADOS DO APP (separados do código). Para adicionar lição: acrescente um item em LICOES e a chave em MODULOS. ===== */
@@ -17902,7 +17934,7 @@ Object.keys(PASSOS).forEach(id=>{if(LICOES[id]){LICOES[id].passos=PASSOS[id];del
 </script><script id="codigo">
 /* ===== CÓDIGO DO APP ===== */
 const DIA=864e5, INTERVALOS=[1,3,7,14,30];
-const S={xp:0,streak:0,ultimoDia:null,licoes:{},revMod:{},rev:{},desafio:{},nivelD:1,acD:0,lab:{},nivelL:1};
+const S={xp:0,streak:0,ultimoDia:null,licoes:{},revMod:{},rev:{},desafio:{},nivelD:1,acD:0,lab:{},nivelL:1,hist:{},melhor:0,histDesde:null};
 let ref=null, AMS=null, salvo=null, run=null, cur=null, tela='home', ctx={};
 const $app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -17984,9 +18016,9 @@ function marcaDia(){
   const h=hoje();
   if(S.ultimoDia===h)return;
   const ontem=new Date(Date.now()-DIA);const o=ontem.getFullYear()+'-'+pad(ontem.getMonth()+1)+'-'+pad(ontem.getDate());
-  S.streak=(S.ultimoDia===o)?S.streak+1:1;S.ultimoDia=h;
+  S.streak=(S.ultimoDia===o)?S.streak+1:1;S.ultimoDia=h;S.melhor=Math.max(S.melhor||0,S.streak);
 }
-function darXP(n){S.xp+=n;run&&(run.xp+=n)}
+function darXP(n){S.xp+=n;hd().xp+=n;run&&(run.xp+=n)}
 
 /* ---------- estrutura de tela ---------- */
 function topo(n){
@@ -17994,8 +18026,8 @@ function topo(n){
   return `<div class="top"><div class="nv"><b>Nv ${nivel()}</b><span class="bar"><i style="width:${pct}%"></i></span><span>${S.xp} XP</span></div><div class="dir">Sequência <b>${S.streak}</b> d · <span id="st">${salvo===true?'✓ salvo':salvo===false?'⚠ sem salvar'+(diag?' ('+diag+')':''):'—'}</span> · <span class="tn">T${n}</span>${n===1?' <button class="lk" data-a="sairconta">Sair</button>':''}</div></div>`;
 }
 function render(){
-  const f={login:telaLogin,home:telaHome,modulo:telaModulo,licao:telaLicao,ex:telaEx,fim:telaFim,revleve:telaRevLeve,lab:telaLab,codigo:telaCodigo}[tela];
-  $app.innerHTML=f();window.scrollTo(0,0);
+  const f={login:telaLogin,home:telaHome,modulo:telaModulo,licao:telaLicao,ex:telaEx,fim:telaFim,revleve:telaRevLeve,lab:telaLab,codigo:telaCodigo,desafios:telaDesafios,perfil:telaPerfil,conta:telaConta}[tela];
+  $app.innerHTML=f();window.scrollTo(0,0);if(typeof atualizaNav==='function')atualizaNav();
 }
 function ir(t,c){tela=t;ctx=c||{};render()}
 
@@ -18056,7 +18088,35 @@ async function esqueciSenha(){
   try{await FB.au.sendPasswordResetEmail(FB.auth,u);ir('login',{u,info:'Se esse e-mail tiver conta, enviamos o link para criar uma nova senha. Confira também o spam.'})}
   catch(e){ir('login',{u,erro:msgAuth(e)})}
 }
-const ZERO=()=>({xp:0,streak:0,ultimoDia:null,licoes:{},revMod:{},rev:{},desafio:{},nivelD:1,acD:0,lab:{},nivelL:1,sessoes:[]});
+function telaConta(){
+  const u=FB&&FB.auth&&FB.auth.currentUser,em=u?u.email:'';
+  if(ctx.excluindo)return topo(10)+`<button class="back" data-a="conta">‹ Conta</button><div class="tit pad">Excluir conta</div>
+  <div class="sub">Isso apaga para sempre a sua conta e todo o seu progresso. Não dá para desfazer.</div>
+  <input class="inp" id="exs" type="password" placeholder="Digite sua senha para confirmar" autocomplete="current-password">
+  ${ctx.erro?`<div class="sub">✗ ${esc(ctx.erro)}</div>`:''}
+  <button class="btn" data-a="excluirok">Excluir definitivamente</button><button class="btn sec" data-a="conta">Cancelar</button>`;
+  return topo(10)+`<button class="back" data-a="home">‹ Início</button><div class="tit pad">Conta e privacidade</div>
+  <div class="sub">Conta: ${esc(em)}</div>
+  <div class="sub">O app guarda o seu e-mail e o seu progresso (XP, lições, revisões e sequência) no Google Firebase, para você continuar em qualquer aparelho. Seus dados não são vendidos.</div>
+  <a class="lkp" href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>
+  <button class="btn sec" data-a="sairconta">Sair da conta</button><button class="btn sec" data-a="excluir">Excluir minha conta</button>`;
+}
+async function excluirConta(){
+  const u=FB.auth.currentUser,senha=(document.getElementById('exs')||{}).value||'';
+  if(!u){ir('login');return}
+  if(!senha){ir('conta',{excluindo:true,erro:'Digite a sua senha.'});return}
+  $app.innerHTML='<div class="sub pad">Excluindo…</div>';
+  try{await FB.au.reauthenticateWithCredential(u,FB.au.EmailAuthProvider.credential(u.email,senha))}
+  catch(e){ir('conta',{excluindo:true,erro:msgAuth(e)});return}
+  const r=ref;ref=null;
+  try{
+    while(gravando)await new Promise(x=>setTimeout(x,50));
+    await FB.fs.deleteDoc(r);
+    await FB.au.deleteUser(u);
+  }catch(e){ref=r;ir('conta',{excluindo:true,erro:'Não foi possível excluir: '+((e&&(e.code||e.message))||e)});return}
+  salvo=null;Object.assign(S,ZERO());ir('login',{info:'Conta excluída.'});
+}
+const ZERO=()=>({xp:0,streak:0,ultimoDia:null,licoes:{},revMod:{},rev:{},desafio:{},nivelD:1,acD:0,lab:{},nivelL:1,hist:{},melhor:0,histDesde:null,sessoes:[]});
 async function sairConta(){
   if(ref&&S.sessoes&&S.sessoes.length)S.sessoes[S.sessoes.length-1].f=Date.now();
   await salvar();
@@ -18085,10 +18145,7 @@ function telaHome(){
   <div class="bar big"><i style="width:${pct}%"></i></div><div class="sub">${pct}% concluído</div>
   <button class="btn" data-a="modulo" data-m="${m.n}">Continuar</button></div>
   <div class="card"><div class="lbl">Desafio do dia</div>${dBox}</div>
-  ${labCard()}
-  <div class="card"><div class="lbl">Revisão leve</div><div class="sub">${dv?dv+' para revisar agora':(pend?'Nada vencido. '+pend+' na fila.':'Nenhuma pendente.')}</div>
-  ${pend?`<button class="btn ${dv?'':'sec'}" data-a="revleve">${dv?'Revisar':'Ver revisão'}</button>`:''}</div>
-  <div class="lbl pad">Trilha</div>${trilha}`;
+  <div class="lbl pad">Trilha</div>${trilha}<div class="sub pad"><button class="lk" data-a="conta">Conta e privacidade</button></div>`;
 }
 
 /* ---------- Tela 2: módulo ---------- */
@@ -18195,6 +18252,7 @@ function verificar(){
   let ganho=0;
   if(!e.gen){
     marcaDia();
+    {const h=hd();h.ex++;if(cur.ok&&primeira)h.ac++}
     if(cur.ok){ganho=run.kind==='desafio'?20+5*(e.diff-1):(primeira?10+5*(e.diff-1):5);darXP(ganho)}
     if(cur.ok&&primeira)run.primeira++;
     if(!cur.ok){run.erros++;S.rev[e.id]={box:0,due:Date.now()+INTERVALOS[0]*DIA}}
@@ -18216,7 +18274,7 @@ function continuar(){
 function concluiRun(){
   let bonus=0;
   const total=run.fila.filter(x=>!x.gen&&!x._re).length||1,prop=run.primeira/total;
-  if(run.kind==='licao'&&!S.licoes[run.id]){S.licoes[run.id]=true;bonus=Math.round(20*prop)}
+  if(run.kind==='licao'&&!S.licoes[run.id]){S.licoes[run.id]=true;bonus=Math.round(20*prop);hd().lic++}
   if(run.kind==='revmod'&&!S.revMod[run.id]){S.revMod[run.id]=true;bonus=Math.round(30*prop)}
   if(bonus)darXP(bonus);
   salvar();
@@ -18224,6 +18282,20 @@ function concluiRun(){
 }
 
 /* ---------- Tela 5: resultado ---------- */
+
+/* ---------- capivara andando (fim de lição e de revisão do módulo) ---------- */
+const CAPI_SVG='<svg viewBox="22 56 172 126" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g stroke="#f2f2f2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'+
+ [[50,'p1'],[72,'p2'],[116,'p2'],[138,'p1']].map(([x,c])=>`<g class="perna ${c}"><line x1="${x}" y1="152" x2="${x}" y2="176" stroke-width="13"/><line x1="${x}" y1="152" x2="${x}" y2="176" stroke="#0b0b0b" stroke-width="4"/></g>`).join('')+
+ '<g class="corpo"><rect x="30" y="94" width="124" height="64" rx="32" fill="#0b0b0b"/><path d="M64 84 Q70 70 84 70 Q98 70 104 84" fill="none"/><rect x="56" y="80" width="48" height="48" rx="11" fill="#0b0b0b"/><rect x="63" y="108" width="34" height="13" rx="5" fill="none" stroke-width="3.5"/><circle cx="136" cy="74" r="8" fill="#0b0b0b"/><rect x="120" y="74" width="58" height="54" rx="24" fill="#0b0b0b"/><rect x="150" y="92" width="38" height="36" rx="15" fill="#0b0b0b"/><circle cx="146" cy="94" r="5.5" fill="#f2f2f2" stroke="none"/><circle cx="178" cy="100" r="2.6" fill="#f2f2f2" stroke="none"/><path d="M160 117 Q170 123 180 117" fill="none" stroke-width="4"/><text x="80" y="100" fill="#f2f2f2" stroke="none" font-size="15" font-weight="700" text-anchor="middle" font-family="monospace">&lt;/&gt;</text></g></g></svg>';
+function capivaraTrilha(m){
+  const l=licoesDe(m).length,tot=l+1,depois=progModulo(m);
+  const novo=!!ctx.bonus;
+  const f=Math.round(depois*tot/100);
+  const antes=novo?Math.round(Math.max(0,f-1)/tot*100):depois;
+  const pts=Array.from({length:tot},(_,i)=>{const p=Math.round((i+1)/tot*100);return `<i class="pt${p<=depois?' on':''}" style="left:${p}%"></i>`}).join('');
+  return `<div class="trilha" style="--de:${antes}%;--ate:${depois}%"><div class="pista"></div><div class="feita"></div>${pts}<div class="capi">${CAPI_SVG}</div></div>
+  <div class="sub c">Módulo ${m}: ${f} de ${tot} etapas${depois>=100?' · módulo concluído':''}</div>`;
+}
 function telaFim(){
   const total=run.fila.filter(x=>!x.gen&&!x._re).length;
   const tit={licao:'Lição concluída',revmod:'Revisão concluída',desafio:'Desafio do dia',revleve:'Revisão feita'}[run.kind];
@@ -18231,6 +18303,7 @@ function telaFim(){
   <div class="sub">Acertos de primeira: <b>${run.primeira}/${total}</b></div>
   <div class="sub">XP ganho: <b>${run.xp}</b>${ctx.bonus?` (inclui ${ctx.bonus} de bônus)`:''}</div>
   ${run.erros?`<div class="sub">${run.erros} erro(s) voltam na revisão leve.</div>`:''}</div>
+  ${run.kind==='licao'||run.kind==='revmod'?capivaraTrilha(Number(run.kind==='licao'?run.id.split('.')[0]:run.id)):''}
   <button class="btn" data-a="${run.volta}" ${run.kind==='licao'||run.kind==='revmod'?`data-m="${run.kind==='licao'?run.id.split('.')[0]:run.id}"`:''}>Continuar</button>`;
 }
 
@@ -18276,6 +18349,9 @@ const A={
  modocad:()=>ir('login',{modo:'cad',u:document.getElementById('lu').value}),
  modologin:()=>ir('login',{u:document.getElementById('lu').value}),
  sairconta:()=>sairConta(),
+ conta:()=>ir('conta'),
+ excluir:()=>ir('conta',{excluindo:true}),
+ excluirok:()=>excluirConta(),
  esqueci:()=>esqueciSenha(),
  home:()=>ir('home'),
  modulo:d=>ir('modulo',{m:+d.m}),
@@ -18496,7 +18572,7 @@ function registraAcerto(c,k){
     else if(k.vsol||k.tent>=4)S.nivelL=Math.max(1,nl-1);
   }
   S.lab[c.id]={ok:true,t:(prev?prev.t:0)+k.tent,d:k.nd||0,s:k.vsol?1:0};
-  S.xp+=xp;k.xpGanho=xp;
+  S.xp+=xp;hd().xp+=xp;if(!(prev&&prev.ok))hd().lab++;k.xpGanho=xp;
   marcaDia();salvar();
 }
 function inserirTexto(t){
@@ -18527,6 +18603,98 @@ document.addEventListener('keydown',ev=>{
     ev.preventDefault();inserirTexto('\n'+ind);
   }
 });
+/* ---------- histórico, menu inferior, desafios e perfil ---------- */
+function hd(d){d=d||hoje();S.hist=S.hist||{};if(!S.histDesde)S.histDesde=hoje();return S.hist[d]||(S.hist[d]={xp:0,ex:0,ac:0,lic:0,lab:0})}
+const chaveDia=t=>{const d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const diasAtras=n=>{const a=[];for(let i=n-1;i>=0;i--)a.push(chaveDia(Date.now()-i*DIA));return a};
+const dsem=d=>new Date(d+'T12:00:00').getDay();
+const fdata=d=>new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const NAVICO={
+ home:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
+ desafios:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+ perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'};
+const NAV=document.createElement('nav');NAV.id='nav';document.body.appendChild(NAV);
+function atualizaNav(){
+  const show=!['login','ex','codigo','fim'].includes(tela);
+  NAV.style.display=show?'block':'none';document.body.classList.toggle('comnav',show);
+  if(!show)return;
+  const g={home:'home',modulo:'home',licao:'home',desafios:'desafios',lab:'desafios',revleve:'desafios',perfil:'perfil'}[tela];
+  NAV.innerHTML='<div class="navi">'+[['home','Trilha'],['desafios','Desafios'],['perfil','Perfil']].map(([k,t])=>`<button class="${g===k?'on':''}" data-a="nav" data-t="${k}" aria-label="${t}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${NAVICO[k]}</svg><span>${t}</span></button>`).join('')+'</div>';
+}
+function telaDesafios(){
+  const dv=vencidas().length,pend=pendentesRev().length,dh=S.desafio[hoje()];
+  const eleg=DESAFIOS.filter(d=>S.licoes[d.lesson]);
+  let dBox;
+  if(dh&&dh.feito)dBox=`<div class="sub">${dh.ok?'✓ Concluído hoje':'✗ Feito hoje, volta na revisão'}</div>`;
+  else if(!eleg.length)dBox='<div class="sub">Conclua uma lição para liberar.</div>';
+  else dBox='<button class="btn" data-a="desafio">Fazer desafio de hoje</button>';
+  return topo(12)+`<div class="tit pad">Desafios</div>
+  <div class="card"><div class="lbl">Desafio do dia</div>${dBox}</div>
+  ${labCard()}
+  <div class="card"><div class="lbl">Revisão leve</div><div class="sub">${dv?dv+' para revisar agora':(pend?'Nada vencido. '+pend+' na fila.':'Nenhuma pendente.')}</div>
+  ${pend?`<button class="btn ${dv?'':'sec'}" data-a="revleve">${dv?'Revisar':'Ver revisão'}</button>`:''}</div>`;
+}
+/* gráficos */
+function svgBarras(vals,rot,fmt){
+  const W=340,H=120,base=92,top=14,n=vals.length,gw=W/n,bw=Math.min(20,gw-5),mx=Math.max(...vals,1);
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="gf" role="img"><line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="#333"/>`;
+  vals.forEach((v,i)=>{
+    const x=i*gw+(gw-bw)/2,h=v?Math.max(3,(v/mx)*(base-top)):0;
+    s+=v?`<rect x="${x.toFixed(1)}" y="${(base-h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" rx="3" fill="#f2f2f2"/><text x="${(x+bw/2).toFixed(1)}" y="${(base-h-3).toFixed(1)}" font-size="9" fill="#ccc" text-anchor="middle">${fmt?fmt(v):v}</text>`:`<line x1="${x.toFixed(1)}" y1="${base-1}" x2="${(x+bw).toFixed(1)}" y2="${base-1}" stroke="#555" stroke-width="2" stroke-linecap="round"/>`;
+    s+=`<text x="${(x+bw/2).toFixed(1)}" y="${base+14}" font-size="9" fill="#888" text-anchor="middle">${rot[i]}</text>`;
+  });
+  return s+'</svg>';
+}
+function svgLinha(pts,r0,r1){
+  const W=340,H=120,l=34,r=8,t=10,b=92,mn=Math.min(...pts),mx=Math.max(...pts),sp=Math.max(mx-mn,1);
+  const X=i=>l+(W-l-r)*i/(pts.length-1),Y=v=>b-(v-mn)/sp*(b-t);
+  const d=pts.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" class="gf" role="img"><line x1="${l}" y1="${b}" x2="${W-r}" y2="${b}" stroke="#333"/><line x1="${l}" y1="${t}" x2="${W-r}" y2="${t}" stroke="#262626"/>
+  <text x="${l-4}" y="${t+3}" font-size="9" fill="#888" text-anchor="end">${mx}</text><text x="${l-4}" y="${b+3}" font-size="9" fill="#888" text-anchor="end">${mn}</text>
+  <polyline points="${d}" fill="none" stroke="#f2f2f2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="${X(pts.length-1).toFixed(1)}" cy="${Y(pts[pts.length-1]).toFixed(1)}" r="4" fill="#f2f2f2"/>
+  <text x="${l}" y="${b+14}" font-size="9" fill="#888">${r0}</text><text x="${W-r}" y="${b+14}" font-size="9" fill="#888" text-anchor="end">${r1}</text></svg>`;
+}
+function svgCalendario(sem){
+  const H=S.hist||{},hj=hoje(),dow=dsem(hj),ini=Date.now()-((sem-1)*7+dow)*DIA;
+  const c=24,g=4,lx=14;let s=`<svg viewBox="0 0 ${lx+sem*(c+g)} ${7*(c+g)+4}" class="gf" role="img">`;
+  'DSTQQSS'.split('').forEach((t,i)=>{s+=`<text x="0" y="${i*(c+g)+c-7}" font-size="9" fill="#777">${t}</text>`});
+  for(let w=0;w<sem;w++)for(let d=0;d<7;d++){
+    const k=chaveDia(ini+(w*7+d)*DIA);if(k>hj)continue;
+    const x=H[k]?H[k].xp:0,e=H[k]?H[k].ex:0;
+    const cor=(x<=0&&e<=0)?'#1f1f1f':x<30?'#4a4a4a':x<80?'#8a8a8a':'#f2f2f2';
+    s+=`<rect x="${lx+w*(c+g)}" y="${d*(c+g)}" width="${c}" height="${c}" rx="5" fill="${cor}"${k===hj?' stroke="#f2f2f2" stroke-width="1.5"':''}/>`;
+  }
+  return s+'</svg>';
+}
+function telaPerfil(){
+  const H=S.hist||{},ds=Object.keys(H);
+  const estud=ds.filter(d=>H[d].xp>0||H[d].ex>0).length;
+  let ex=0,ac=0;ds.forEach(d=>{ex+=H[d].ex||0;ac+=H[d].ac||0});
+  const totL=MODULOS.reduce((a,m)=>a+(m.lic?m.lic.length:0),0),fL=Object.keys(S.licoes).filter(id=>S.licoes[id]&&LICOES[id]).length;
+  const modOk=MODULOS.filter(m=>m.lic&&S.revMod[m.n]).length,modTot=MODULOS.filter(m=>m.lic).length;
+  const melhor=Math.max(S.melhor||0,S.streak||0),labOk=LAB.filter(c=>labFeito(c.id)).length;
+  const stat=(v,l)=>`<div class="st"><b>${v}</b><span>${l}</span></div>`;
+  const d14=diasAtras(14),xp14=d14.map(d=>H[d]?H[d].xp:0);
+  const d30=diasAtras(30),ganho=d30.map(d=>H[d]?H[d].xp:0);
+  const acum=[];let tot=S.xp;for(let i=d30.length-1;i>=0;i--){acum[i]=tot;tot-=ganho[i]}
+  const sem=[];for(let w=7;w>=0;w--){let e=0,a=0;for(let k=0;k<7;k++){const dd=chaveDia(Date.now()-(w*7+k)*DIA);if(H[dd]){e+=H[dd].ex||0;a+=H[dd].ac||0}}sem.push(e?Math.round(a/e*100):0)}
+  const rotSem=sem.map((_,i)=>i===7?'esta':(7-i)+' sem');
+  const mods=MODULOS.filter(m=>m.lic).map(m=>{const p=progModulo(m.n);return `<div class="pm"><span>Módulo ${m.n} · ${esc(m.t)}</span><span>${p}%</span></div><div class="bar big"><i style="width:${p}%"></i></div>`}).join('');
+  const desde=S.histDesde?new Date(S.histDesde+'T12:00:00').toLocaleDateString('pt-BR'):fdata(hoje());
+  const capi=CAPI_SVG.replace(/class="(perna [^"]*|corpo)"/g,'');
+  return topo(11)+`<div class="card c"><div class="capip">${capi}</div><div class="big">Nível ${nivel()}</div>
+  <div class="bar big"><i style="width:${(S.xp%150)/150*100}%"></i></div><div class="sub">${S.xp} XP · faltam ${150-S.xp%150} para o nível ${nivel()+1}</div></div>
+  <div class="grid">${stat(S.streak,'sequência atual (dias)')}${stat(melhor,'melhor sequência')}${stat(estud,'dias estudados*')}${stat(fL+'/'+totL,'lições concluídas')}${stat(modOk+'/'+modTot,'módulos concluídos')}${stat(ex?Math.round(ac/ex*100)+'%':'—','acerto de primeira*')}</div>
+  <div class="card"><div class="lbl">XP por dia · últimos 14 dias</div>${svgBarras(xp14,d14.map(d=>'DSTQQSS'[dsem(d)]))}</div>
+  <div class="card"><div class="lbl">XP acumulado · últimos 30 dias</div>${svgLinha(acum,fdata(d30[0]),'hoje')}</div>
+  <div class="card"><div class="lbl">Acerto de primeira por semana</div>${svgBarras(sem,rotSem,v=>v+'%')}</div>
+  <div class="card"><div class="lbl">Dias de estudo · últimas 10 semanas</div>${svgCalendario(10)}<div class="sub">Quanto mais claro, mais XP no dia.</div></div>
+  <div class="card"><div class="lbl">Progresso por módulo</div>${mods}<div class="sub">Desafios do Laboratório resolvidos: ${labOk}/${LAB.length}</div></div>
+  <div class="sub">* contado desde ${desde}, quando o histórico começou a ser registrado.</div>`;
+}
+Object.assign(A,{nav:d=>ir(d.t)});
+
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;
   const f=A[b.dataset.a];if(f)f(b.dataset);
