@@ -28538,16 +28538,58 @@ const PASSOS={
  ],
  "1.5": [
   {
-   "t": "Indentação",
+   "t": "Para que serve o recuo",
    "b": [
-    "É o **recuo** no começo da linha.",
-    "Em Python ele faz parte da sintaxe: define quais linhas pertencem a um bloco.",
-    "Depois de dois-pontos `:` as linhas do bloco ficam recuadas (4 espaços).",
-    "Recuo errado causa erro.",
-    "`def` cria uma função, assunto do módulo 6. Aqui ela serve só de exemplo de bloco."
+    "Às vezes um **grupo de linhas** precisa andar junto: \"se o cliente tem saldo alto, faça estas duas coisas\".",
+    "Esse grupo se chama **bloco**.",
+    "O Python marca o bloco com o **recuo**: espaços no começo da linha.",
+    "Quem está recuado pertence ao grupo. Quem não está, não pertence.",
+    "`if` é assunto do módulo 5. Aqui ele só mostra como o recuo funciona."
+   ],
+   "code": "saldo = 1500\nif saldo > 1000:\n    print(\"Cliente premium\")\n    print(\"Oferecer fundo exclusivo\")\nprint(\"Relatório finalizado\")",
+   "out": "Cliente premium\nOferecer fundo exclusivo\nRelatório finalizado"
+  },
+  {
+   "t": "Separar: o que entra no bloco",
+   "b": [
+    "A linha com **dois-pontos** `:` avisa que vem um bloco.",
+    "As linhas seguintes, **recuadas em 4 espaços**, são o conteúdo dele.",
+    "Neste caso, elas só rodam **se a condição for verdadeira**.",
+    "Com saldo 500, as duas linhas recuadas são puladas.",
+    "A última linha não está recuada, então roda sempre."
+   ],
+   "code": "saldo = 500\nif saldo > 1000:\n    print(\"Cliente premium\")\n    print(\"Oferecer fundo exclusivo\")\nprint(\"Relatório finalizado\")",
+   "out": "Relatório finalizado"
+  },
+  {
+   "t": "Fechar: onde o bloco termina",
+   "b": [
+    "**Fechar o bloco** é voltar ao recuo anterior, escrevendo a linha sem recuo.",
+    "Isso diz ao Python: \"o grupo acabou, o que vem agora vale para tudo\".",
+    "Sem esse limite, o Python não saberia até onde vai a regra.",
+    "Veja o que muda se a última linha ficar recuada: ela passa a depender do saldo."
+   ],
+   "code": "saldo = 500\nif saldo > 1000:\n    print(\"Cliente premium\")\n    print(\"Relatório finalizado\")",
+   "aviso": "Com saldo 500 nada aparece na tela: o relatório só seria finalizado para quem tem saldo alto. O erro não é do Python, é de quem recuou a linha errada."
+  },
+  {
+   "t": "Funções usam o mesmo recuo",
+   "b": [
+    "As linhas recuadas depois de um `def` são o **corpo da função**.",
+    "A linha sem recuo no final já está fora dela: é a chamada.",
+    "`def` é assunto do módulo 6. Aqui ele serve só como mais um exemplo de bloco."
    ],
    "code": "def mostrar_saldo():\n    saldo = 1500\n    print(saldo)\n\nmostrar_saldo()",
    "out": "1500"
+  },
+  {
+   "t": "Cuidados com o recuo",
+   "b": [
+    "Use **4 espaços** e o mesmo recuo em todas as linhas do bloco.",
+    "Linha que deveria estar recuada e não está: o Python acusa erro.",
+    "Recuo sem motivo, onde não abriu nenhum bloco, também dá erro.",
+    "Resumindo: o desenho do código na tela é exatamente o que o Python vai executar."
+   ]
   },
   {
    "t": "O que é escopo",
